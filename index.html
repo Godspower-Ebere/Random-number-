@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Number Generator</title>
+    
+    <!-- CSS Styling -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 300px;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #333333;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #666666;
+            margin-bottom: 15px;
+        }
+
+        input[type="number"] {
+            width: 80%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+        }
+
+        input[type="number"]:focus {
+            border-color: #007bff;
+        }
+
+        button {
+            background-color: #007bff;
+            color: #ffffff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 32px;
+            font-weight: bold;
+            color: #28a745;
+            min-height: 40px; /* Keeps the container from resizing aggressively */
+        }
+
+        /* Styling for error messages */
+        .error {
+            color: #dc3545 !important;
+            font-size: 16px !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HTML Layout -->
+    <div class="container">
+        <h1>Random Number Generator</h1>
+        <p>Enter a maximum number:</p>
+        
+        <input type="number" id="maxNumber" placeholder="e.g., 25" min="1">
+        <button onclick="generateRandomNumber()">Generate</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        function generateRandomNumber() {
+            // Get the input element and the result element
+            const inputElement = document.getElementById('maxNumber');
+            const resultElement = document.getElementById('result');
+            
+            // Get the value the user typed and convert it to an integer
+            const maxNumber = parseInt(inputElement.value);
+
+            // Remove the error class in case it was added previously
+            resultElement.classList.remove('error');
+
+            // Validation: Check if the user entered a valid number greater than 0
+            if (isNaN(maxNumber) || maxNumber < 1) {
+                resultElement.textContent = 'Please enter a number greater than 0.';
+                resultElement.classList.add('error');
+                return;
+            }
+
+            // Math.random() generates a decimal between 0 and 1.
+            // Multiply by maxNumber, round down with Math.floor, and add 1 
+            // to get a range from 1 to maxNumber.
+            const randomNum = Math.floor(Math.random() * maxNumber) + 1;
+
+            // Display the random number on the page
+            resultElement.textContent = randomNum;
+        }
+    </script>
+</body>
+</html>
